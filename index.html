@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon Love!</title>
+    <style>
+        body {
+            background: #fff5f8;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Container Kartu */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.2);
+            text-align: center;
+            border: 3px solid #ffb3c1;
+            max-width: 350px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .main-emoji {
+            font-size: 60px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Area Teks Panjang */
+        .message {
+            color: #4a4a4a;
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: left; /* Supaya longteks enak dibaca */
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            max-height: 350px;
+            overflow-y: auto; /* Bisa di-scroll kalau kepanjangan di layar HP */
+        }
+
+        /* Scrollbar lucu */
+        .message::-webkit-scrollbar {
+            width: 5px;
+        }
+        .message::-webkit-scrollbar-thumb {
+            background: #ffb3c1;
+            border-radius: 10px;
+        }
+
+        /* Animasi Hujan Emoji */
+        .bg-emoji {
+            position: absolute;
+            top: -50px;
+            font-size: 20px;
+            z-index: 1;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .footer-love {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ff4d6d;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="main-emoji">🥺🩹</div>
+        <h1>GWS Sayang!</h1>
+        <div class="message">
+            Kamu kan lagi sakit jangan lupa minum obat yang dikasi dokter, 
+            jangan sampe ga minum obat, obat tuu penting biar kamu cepet sembuh, 
+            kmu ga kasian apa kalo tubuh kamu sakit kya gtu terus.<br><br>
+            
+            Misalnya sakit kmu lama lama jadi tambah parah gimana? 
+            Pasti kamu gabisa untk bales chat aku, jangankan untk bales chat, 
+            untk online aja pasti gabisa kan?<br><br>
+            
+            Kmu juga ga kasian apa tiap hari akuu tungguin notif darii kamu. 
+            Makanya ayoo dong jaga kesehatan, ya? Mau yaa? <br><br>
+            
+            Makannya yang banyak terus jangan begadang terus tidur nya yang teratur ini untk kebaikan diri kmu sendiri. 
+            Ya uda sekarang kamu istirahat tidur yang cukup biar besok bangun tidur badan nya vit, smga kmu ceptan sembuh yaaaa.
+        </div>
+        <div class="footer-love">love u mowree 💖</div>
+    </div>
+
+    <script>
+        const emojis = ['❤️', '✨', '🌸', '☁️', '💊', '🧸'];
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('bg-emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + "vw";
+            emoji.style.animationDuration = Math.random() * 2 + 3 + "s"; 
+            emoji.style.opacity = Math.random();
+            
+            document.body.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 5000);
+        }
+
+        setInterval(createEmoji, 300);
+    </script>
+</body>
+</html>
